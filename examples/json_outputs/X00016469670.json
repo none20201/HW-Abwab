@@ -1,0 +1,21 @@
+{
+  "company": "OJC MARKETING SDN BHD",
+  "address": "2 & 4, JALAN BAYU 4, BANDAR SERI ALAM, 81750 MASAI, JOHOR",
+  "date": "15/01/2019",
+  "total": "193.00",
+  "metadata": {
+    "ocr_engine": "tesseract",
+    "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+    "warnings": [
+      "Company field was replaced with a stronger receipt-header candidate because the LLM output looked like a non-store identifier."
+    ],
+    "raw_str": "tan      chay        yee\nwee   COPY   **#\nOJC   MARKETING      SDN    BHD\nROC   NO: 538358-H\nNO  2 & 4, JALAN  BAYU   4,\nBANDAR   SERI  ALAM,\n81750  MASAI,   JOHOR\nTel:07-388  2218  Fax:07-388   8218\nEmail: ng@ojegroup.com\nTAX   INVOICE\n~\"jfelee  No”  TpeGIAOSoIes\nDate          + 15/01/2019   11:05:16  AM\nCashier       : NG CHUAN    MIN\nSales Persor : FATIN\nBill To      : THE  PEAK   QUARRY     WORKS.\nAddress       bs\nDescription            Oty.   Price    Amount\n000000111               1  193,00      193.00  SR\nKINGS  SAFETY  SHOES   KWD  805\n“Oi    T    Fetal Total Beciide GST @6%: TT 19550 0.00\nTotal Inclusive GST:        193.00\nsipaeacmia       Round  Amt   :50.00.,,\nTOTAL:          193.00\n9900000000004 318\nApproval  Code:000            J     0\nGoods  Sold Are Not  Returnable &  Refundable\n***4Thank   You. Please  Come  Again.****",
+    "ocr_confidence": 73.97,
+    "timings_ms": {
+      "ocr": 742.7,
+      "str": 2.81,
+      "llm": 12049.9,
+      "total": 12795.43
+    }
+  }
+}

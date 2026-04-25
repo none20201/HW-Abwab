@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "receipt-pipeline"
+version = "0.1.0"
+description = "Receipt OCR -> STR -> LLM extraction pipeline for the Abwab.ai homework."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "accelerate>=0.34,<2.0",
+  "fastapi>=0.115,<1.0",
+  "pillow>=10.0,<12.0",
+  "pydantic>=2.8,<3.0",
+  "pydantic-settings>=2.4,<3.0",
+  "pytesseract>=0.3.10,<0.4.0",
+  "python-multipart>=0.0.9,<1.0",
+  "requests>=2.32,<3.0",
+  "torch>=2.3,<3.0",
+  "transformers>=4.45,<5.0",
+  "uvicorn[standard]>=0.30,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27,<1.0",
+  "pytest>=8.0,<9.0",
+]
+gpu = [
+  "bitsandbytes>=0.43,<1.0",
+]
+ocr = [
+  "paddleocr>=3.5,<4.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

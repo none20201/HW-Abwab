@@ -1,0 +1,39 @@
+services:
+  ocr-service:
+    build: .
+    command: uvicorn receipt_pipeline.ocr_api:app --host 0.0.0.0 --port 8001
+    environment:
+      RECEIPT_OCR_ENGINE: tesseract
+      RECEIPT_ENABLE_PADDLE_HEADER_HINTS: "true"
+      RECEIPT_PADDLEOCR_DEVICE: cpu
+    expose:
+      - "8001"
+
+  extraction-service:
+    build: .
+    command: uvicorn receipt_pipeline.extraction_api:app --host 0.0.0.0 --port 8002
+    environment:
+      RECEIPT_LLM_MODEL: Qwen/Qwen2.5-3B-Instruct
+      RECEIPT_DEVICE: cpu
+      RECEIPT_LLM_DEVICE_MAP: auto
+    expose:
+      - "8002"
+    volumes:
+      - hf-cache:/app/.hf_cache
+
+  api:
+    build: .
+    command: uvicorn receipt_pipeline.api:app --host 0.0.0.0 --port 8000
+    environment:
+      RECEIPT_USE_MICROSERVICES: "true"
+      RECEIPT_OCR_SERVICE_URL: http://ocr-service:8001
+      RECEIPT_EXTRACTION_SERVICE_URL: http://extraction-service:8002
+      RECEIPT_SERVICE_TIMEOUT_SECONDS: "180"
+    depends_on:
+      - ocr-service
+      - extraction-service
+    ports:
+      - "8000:8000"
+
+volumes:
+  hf-cache:
